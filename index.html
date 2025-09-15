@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Knowledge & Learning Manager - Onboarding Pack</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         
         * {
             margin: 0;
@@ -14,97 +14,54 @@
         }
         
         :root {
-            --navy-primary: #070826;
-            --navy-secondary: #0f1142;
-            --navy-light: #1a1e5e;
-            --navy-lighter: #252b7a;
-            --cream-white: #fefce8;
-            --warm-white: #fffbf0;
-            --accent-white: #ffffff;
-            --light-navy: #e6e7f4;
+            --primary-navy: #070826;
+            --secondary-navy: #0f1142;
+            --light-navy: #1a1e5e;
             --text-navy: #070826;
-            --border-navy: #1a1e5e;
+            --light-gray: #f8f9fa;
+            --border-gray: #e9ecef;
             --white: #ffffff;
+            --text-secondary: #6c757d;
         }
         
         body {
-            font-family: 'Source Sans Pro', Arial, sans-serif;
-            line-height: 1.6;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
             color: var(--text-navy);
             background: var(--white);
-            min-height: 100vh;
             margin: 0;
-            padding: 0;
         }
         
         .container {
             width: 100%;
-            margin: 0;
             background: var(--white);
-            min-height: 100vh;
         }
         
         .header {
-            background: var(--navy-primary);
-            color: var(--cream-white);
-            padding: 50px 40px;
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 60px 40px;
             text-align: center;
-            position: relative;
-        }
-        
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
-            pointer-events: none;
         }
         
         .header h1 {
-            font-size: 2.5rem;
+            font-size: 2.25rem;
             font-weight: 700;
-            margin: 0 0 10px 0;
-            position: relative;
-            z-index: 1;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.025em;
         }
         
         .header p {
-            font-size: 1.2rem;
-            font-weight: 300;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
+            font-size: 1.125rem;
+            font-weight: 400;
             color: var(--white);
+            opacity: 0.9;
         }
         
-        .welcome-message {
-            background: var(--warm-white);
-            padding: 30px 40px;
-            border-bottom: 3px solid var(--accent-white);
-            text-align: center;
-        }
-        
-        .welcome-message h2 {
-            color: var(--navy-primary);
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-        
-        .welcome-message p {
-            color: var(--navy-secondary);
-            font-size: 1.1rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .confidential {
-            background: var(--navy-secondary);
-            color: var(--cream-white);
-            padding: 12px;
+        .confidential-banner {
+            background: var(--secondary-navy);
+            color: var(--white);
+            padding: 12px 40px;
             text-align: center;
             font-weight: 600;
             font-size: 0.875rem;
@@ -113,130 +70,108 @@
         }
         
         .content {
-            padding: 40px;
-            background: var(--white);
-            min-height: 70vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
         }
         
         .page {
             display: none;
-            animation: fadeIn 0.5s ease-in-out;
         }
         
         .page.active {
             display: block;
         }
         
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .navigation-guide {
-            background: var(--cream-white);
-            padding: 40px;
-            border-radius: 8px;
-            margin: 30px 0;
-            border-left: 4px solid var(--accent-white);
-        }
-        
-        .navigation-guide h3 {
-            margin-top: 0;
-            color: var(--navy-primary);
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-        
-        .nav-grid {
+        .section-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 25px;
+            gap: 30px;
+            margin-top: 40px;
         }
         
-        .nav-card {
+        .section-card {
             background: var(--white);
-            padding: 25px;
-            border-radius: 8px;
-            border: 1px solid var(--light-navy);
+            border: 1px solid var(--border-gray);
+            padding: 30px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+            transition: all 0.2s ease;
         }
         
-        .nav-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(12, 15, 82, 0.2);
-            border-color: var(--accent-white);
+        .section-card:hover {
+            border-color: var(--primary-navy);
+            box-shadow: 0 2px 8px rgba(7, 8, 38, 0.1);
         }
         
-        .nav-card h4 {
-            color: var(--navy-primary);
+        .section-card h3 {
+            font-size: 1.125rem;
             font-weight: 600;
-            margin: 0 0 10px 0;
-            font-size: 1.1rem;
+            color: var(--primary-navy);
+            margin-bottom: 12px;
         }
         
-        .nav-card p {
-            color: var(--navy-light);
-            font-size: 0.95rem;
-            margin: 0;
-            line-height: 1.5;
+        .section-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
         }
         
-        .page-header {
-            border-bottom: 3px solid var(--navy-primary);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .page-header h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--navy-primary);
-            margin: 0;
+        .back-nav {
+            margin-bottom: 40px;
         }
         
         .back-button {
-            display: inline-block;
-            background: var(--navy-light);
-            color: var(--white);
-            padding: 8px 16px;
-            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-navy);
             text-decoration: none;
             font-weight: 500;
-            margin-bottom: 20px;
-            transition: background-color 0.3s ease;
+            font-size: 0.875rem;
+            padding: 8px 0;
         }
         
         .back-button:hover {
-            background: var(--navy-primary);
+            text-decoration: underline;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 40px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--primary-navy);
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin: 40px 0 20px 0;
         }
         
         h3 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 600;
-            color: var(--navy-secondary);
-            margin: 25px 0 15px 0;
+            color: var(--text-navy);
+            margin: 30px 0 16px 0;
         }
         
         h4 {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
-            color: var(--navy-light);
-            margin: 20px 0 10px 0;
+            color: var(--text-navy);
+            margin: 24px 0 12px 0;
         }
         
         p {
-            margin: 15px 0;
+            margin: 16px 0;
             color: var(--text-navy);
-            text-align: justify;
         }
         
         ul, ol {
-            margin: 15px 0;
-            padding-left: 25px;
+            margin: 16px 0;
+            padding-left: 24px;
         }
         
         li {
@@ -244,159 +179,136 @@
             color: var(--text-navy);
         }
         
-        .week-plan {
-            background: var(--cream-white);
-            border: 1px solid var(--light-navy);
-            border-left: 4px solid var(--navy-secondary);
-            padding: 25px;
-            margin: 20px 0;
-            border-radius: 6px;
+        .week-section {
+            background: var(--light-gray);
+            border-left: 4px solid var(--primary-navy);
+            padding: 24px;
+            margin: 24px 0;
         }
         
-        .week-plan h4 {
+        .week-section h4 {
             margin-top: 0;
-            color: var(--navy-primary);
-            font-weight: 600;
+            color: var(--primary-navy);
         }
         
         .deliverable {
-            background: var(--navy-primary);
-            color: var(--cream-white);
-            padding: 15px;
-            margin: 15px 0;
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 16px;
+            margin: 16px 0;
             font-weight: 600;
-            border-left: 4px solid var(--accent-white);
-            border-radius: 4px;
+            font-size: 0.875rem;
         }
         
         .deliverable::before {
             content: "DELIVERABLE: ";
             font-weight: 700;
             letter-spacing: 0.05em;
-            color: var(--accent-white);
         }
         
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
-            border: 1px solid var(--light-navy);
-            border-radius: 6px;
-            overflow: hidden;
+            margin: 24px 0;
+            border: 1px solid var(--border-gray);
         }
         
         th {
-            background: var(--navy-primary);
-            color: var(--cream-white);
-            padding: 15px;
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 16px;
             text-align: left;
             font-weight: 600;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            font-size: 0.875rem;
         }
         
         td {
-            padding: 15px;
-            border-bottom: 1px solid var(--light-navy);
+            padding: 16px;
+            border-bottom: 1px solid var(--border-gray);
             vertical-align: top;
         }
         
         tr:nth-child(even) td {
-            background-color: var(--cream-white);
+            background-color: var(--light-gray);
         }
         
-        .priority-docs {
-            background: var(--warm-white);
-            border: 1px solid var(--accent-white);
-            border-left: 4px solid var(--accent-white);
-            padding: 25px;
-            margin: 20px 0;
-            border-radius: 6px;
+        .priority-section {
+            background: var(--light-gray);
+            border: 1px solid var(--border-gray);
+            padding: 24px;
+            margin: 24px 0;
         }
         
-        .priority-docs h4 {
-            color: var(--navy-primary);
+        .priority-section h4 {
+            color: var(--primary-navy);
             margin-top: 0;
-            font-weight: 600;
         }
         
-        .roadmap-phase {
-            background: var(--cream-white);
-            border: 1px solid var(--navy-light);
-            border-left: 4px solid var(--navy-secondary);
+        .phase-section {
+            background: var(--light-gray);
+            border-left: 4px solid var(--secondary-navy);
             padding: 20px;
-            margin: 15px 0;
-            border-radius: 6px;
+            margin: 16px 0;
         }
         
-        .roadmap-phase h4 {
-            color: var(--navy-secondary);
+        .phase-section h4 {
+            color: var(--secondary-navy);
             margin-top: 0;
-            font-weight: 600;
         }
         
-        .outputs-section {
-            background: var(--cream-white);
-            border: 1px solid var(--navy-light);
-            padding: 25px;
-            margin: 25px 0;
-            border-radius: 6px;
+        .outputs-summary {
+            background: var(--light-gray);
+            padding: 24px;
+            margin: 32px 0;
         }
         
-        .outputs-section h3 {
-            color: var(--navy-primary);
+        .outputs-summary h3 {
+            color: var(--primary-navy);
             margin-top: 0;
         }
         
         strong {
             font-weight: 600;
-            color: var(--navy-primary);
+            color: var(--primary-navy);
         }
         
-        .footer-confidential {
-            background: var(--navy-primary);
-            color: var(--cream-white);
-            padding: 20px;
+        .footer {
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 24px 40px;
             text-align: center;
             font-size: 0.875rem;
             font-weight: 500;
             letter-spacing: 0.05em;
         }
         
-        @media (max-width: 768px) {
-            .container {
-                margin: 0;
+        @media (max-width: 1024px) {
+            .section-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
             }
-            
+        }
+        
+        @media (max-width: 768px) {
             .header {
-                padding: 30px 20px;
+                padding: 40px 20px;
             }
             
             .content {
-                padding: 20px;
+                padding: 40px 20px;
             }
             
-            .nav-grid {
+            .section-grid {
                 grid-template-columns: 1fr;
             }
             
-            .page-header h2 {
+            .page-title {
                 font-size: 1.5rem;
             }
         }
         
         @media print {
-            body {
-                background: white;
-            }
-            
-            .container {
-                box-shadow: none;
-                max-width: none;
-            }
-            
-            .back-button {
+            .back-nav {
                 display: none;
             }
         }
@@ -404,69 +316,62 @@
 </head>
 <body>
     <div class="container">
-        <div class="header">
+        <header class="header">
             <h1>Knowledge & Learning Manager</h1>
-            <p>Your Comprehensive Onboarding Journey</p>
-        </div>
+            <p>Onboarding Documentation</p>
+        </header>
         
-        <div class="welcome-message">
-            <h2>Welcome to the CANVI Group Family</h2>
-            <p>We're delighted to have you join our team as the Knowledge & Learning Manager. This comprehensive guide has been carefully crafted to support your success and ensure a smooth transition into your pivotal role. Your expertise will help shape the future of our knowledge ecosystem, and we're excited to see the positive impact you'll make.</p>
-        </div>
-        
-        <div class="confidential">
+        <div class="confidential-banner">
             Confidential - CANVI Group Private Office
         </div>
 
         <div class="content">
             <!-- Home Page -->
             <div class="page active" id="home">
-                <div class="navigation-guide">
-                    <h3>Your Onboarding Roadmap</h3>
-                    <p>Navigate through your comprehensive onboarding materials using the sections below. Each section is designed to build upon the previous one, creating a structured path to your success.</p>
+                <h1>Onboarding Documentation</h1>
+                <p>This documentation provides comprehensive guidance for the Knowledge & Learning Manager role, including responsibilities, processes, and deliverables organized across six key sections.</p>
+                
+                <div class="section-grid">
+                    <div class="section-card" onclick="showPage('welcome')">
+                        <h3>1. Role Overview</h3>
+                        <p>Purpose, reporting structure, confidentiality requirements, and strategic 12-month roadmap.</p>
+                    </div>
                     
-                    <div class="nav-grid">
-                        <div class="nav-card" onclick="showPage('welcome')">
-                            <h4>1. Welcome & Role Overview</h4>
-                            <p>Discover your role's purpose, reporting structure, confidentiality requirements, and the strategic 12-month roadmap that will guide your journey.</p>
-                        </div>
-                        
-                        <div class="nav-card" onclick="showPage('onboarding')">
-                            <h4>2. 8-Week Onboarding Plan</h4>
-                            <p>Your detailed week-by-week guide for the first two months, complete with specific deliverables and milestones to track your progress.</p>
-                        </div>
-                        
-                        <div class="nav-card" onclick="showPage('style-guide')">
-                            <h4>3. Document Style Guide</h4>
-                            <p>Professional formatting standards, branding guidelines, and writing conventions that ensure consistency across all Private Office materials.</p>
-                        </div>
-                        
-                        <div class="nav-card" onclick="showPage('zoho-guide')">
-                            <h4>4. Zoho One Reference</h4>
-                            <p>Quick reference guide for the six key Zoho applications you'll use daily, including workflows and best practices for each platform.</p>
-                        </div>
-                        
-                        <div class="nav-card" onclick="showPage('priorities')">
-                            <h4>5. Priority Focus Areas</h4>
-                            <p>Your initial priority documents, Knowledge Base spaces, and collaboration platforms that require immediate attention during your first phase.</p>
-                        </div>
-                        
-                        <div class="nav-card" onclick="showPage('checkins')">
-                            <h4>6. Check-in Schedule</h4>
-                            <p>Regular review meetings and milestone checkpoints to ensure your success, provide feedback, and maintain alignment with organizational goals.</p>
-                        </div>
+                    <div class="section-card" onclick="showPage('onboarding')">
+                        <h3>2. Onboarding Plan</h3>
+                        <p>Eight-week structured plan with weekly deliverables and milestone tracking.</p>
+                    </div>
+                    
+                    <div class="section-card" onclick="showPage('style-guide')">
+                        <h3>3. Style Guide</h3>
+                        <p>Document formatting standards, branding guidelines, and writing conventions.</p>
+                    </div>
+                    
+                    <div class="section-card" onclick="showPage('zoho-guide')">
+                        <h3>4. Zoho Reference</h3>
+                        <p>Platform workflows and operational procedures for Zoho One applications.</p>
+                    </div>
+                    
+                    <div class="section-card" onclick="showPage('priorities')">
+                        <h3>5. Priority Areas</h3>
+                        <p>Initial focus documents, Knowledge Base setup, and collaboration platforms.</p>
+                    </div>
+                    
+                    <div class="section-card" onclick="showPage('checkins')">
+                        <h3>6. Review Schedule</h3>
+                        <p>Regular check-ins, milestone reviews, and progress evaluation meetings.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Welcome Page -->
             <div class="page" id="welcome">
-                <a href="#" class="back-button" onclick="showPage('home')">&larr; Back to Roadmap</a>
-                <div class="page-header">
-                    <h2>Welcome & Role Overview</h2>
+                <div class="back-nav">
+                    <a href="#" class="back-button" onclick="showPage('home')">← Back to Overview</a>
                 </div>
+                <h1 class="page-title">Role Overview</h1>
                 
-                <h3>Purpose of the Role</h3>
+                <h2>Purpose of the Role</h2>
                 <p>The Knowledge & Learning Manager role ensures the Private Office and group companies operate with a unified, structured, and professional knowledge ecosystem. This role is strategically important because it:</p>
                 <ul>
                     <li>Provides a single source of truth for governance, compliance, geopolitical analysis, and strategic documentation.</li>
@@ -476,7 +381,7 @@
                 </ul>
                 <p>By combining knowledge management, document curation, and learning system design, this role strengthens the operational foundation of CANVI Group and future-proofs the Private Office's governance and compliance frameworks.</p>
 
-                <h3>Reporting Lines</h3>
+                <h2>Reporting Lines</h2>
                 <p>The Knowledge & Learning Manager will report directly to:</p>
                 <ul>
                     <li><strong>Chief Operating Officer (COO)</strong> – for oversight of deliverables and alignment with the 12-month roadmap.</li>
@@ -484,7 +389,7 @@
                 </ul>
                 <p>There will also be scheduled onboarding and strategy sessions with the Chief Executive Officer (CEO) to ensure alignment with the broader vision and work ethics of the Private Office.</p>
 
-                <h3>Confidentiality Expectations</h3>
+                <h2>Confidentiality Expectations</h2>
                 <p>Given the sensitivity of the material handled in this role, the highest standards of confidentiality and discretion are required at all times. This includes:</p>
                 <ul>
                     <li>Treating all documentation and insights as strictly confidential.</li>
@@ -494,25 +399,24 @@
                 </ul>
                 <p>Confidentiality is a fundamental condition of the role, underpinning both the integrity of the office and the trust placed in this position.</p>
 
-                <h3>12-Month Roadmap – Big Picture</h3>
-                <p>Over the course of the first year, the Knowledge & Learning Manager will:</p>
+                <h2>12-Month Strategic Roadmap</h2>
                 
-                <div class="roadmap-phase">
+                <div class="phase-section">
                     <h4>Phase 1 (Months 1–3):</h4>
                     <p>Establish the document framework in Zoho WorkDrive, create a style guide, and launch the first Knowledge Base in Zoho Learn.</p>
                 </div>
                 
-                <div class="roadmap-phase">
+                <div class="phase-section">
                     <h4>Phase 2 (Months 4–6):</h4>
                     <p>Roll out compliance and governance documentation in Learn and integrate Connect & Cliq collaboration channels.</p>
                 </div>
                 
-                <div class="roadmap-phase">
+                <div class="phase-section">
                     <h4>Phase 3 (Months 7–9):</h4>
                     <p>Migrate and curate geopolitical analysis archives, expand Knowledge Base spaces, and begin reporting via Zoho Analytics.</p>
                 </div>
                 
-                <div class="roadmap-phase">
+                <div class="phase-section">
                     <h4>Phase 4 (Months 10–12):</h4>
                     <p>Consolidate the full knowledge ecosystem, institutionalise quarterly knowledge updates, and deliver a year-end adoption report.</p>
                 </div>
@@ -522,15 +426,14 @@
 
             <!-- Onboarding Page -->
             <div class="page" id="onboarding">
-                <a href="#" class="back-button" onclick="showPage('home')">&larr; Back to Roadmap</a>
-                <div class="page-header">
-                    <h2>8-Week Onboarding Plan</h2>
+                <div class="back-nav">
+                    <a href="#" class="back-button" onclick="showPage('home')">← Back to Overview</a>
                 </div>
+                <h1 class="page-title">8-Week Onboarding Plan</h1>
                 
-                <h3>Purpose</h3>
                 <p>This plan provides a clear week-by-week guide for the first two months in the role. It balances system familiarisation, document curation, and pilot project delivery, ensuring a strong foundation for the 12-month roadmap.</p>
 
-                <div class="week-plan">
+                <div class="week-section">
                     <h4>Week 1 – Orientation & Familiarisation</h4>
                     <ul>
                         <li>Introductory meeting with CEO (vision, ethics, role significance).</li>
@@ -541,7 +444,7 @@
                     <div class="deliverable">Initial audit sheet of current documents and systems.</div>
                 </div>
 
-                <div class="week-plan">
+                <div class="week-section">
                     <h4>Week 2 – WorkDrive Foundations</h4>
                     <ul>
                         <li>Draft proposed taxonomy for WorkDrive Team Folders (e.g., GRC, Governance, Geopolitics, Investments).</li>
@@ -552,7 +455,7 @@
                     <div class="deliverable">Approved folder structure + sample document migration.</div>
                 </div>
 
-                <div class="week-plan">
+                <div class="week-section">
                     <h4>Week 3 – Document Standards</h4>
                     <ul>
                         <li>Review cross-section of existing documents for style inconsistencies.</li>
@@ -562,7 +465,7 @@
                     <div class="deliverable">Style Guide (v1.0) + 3 reformatted documents.</div>
                 </div>
 
-                <div class="week-plan">
+                <div class="week-section">
                     <h4>Week 4 – Zoho Learn Setup</h4>
                     <ul>
                         <li>Create first Knowledge Base space in Zoho Learn (e.g., Compliance Framework).</li>
@@ -572,7 +475,7 @@
                     <div class="deliverable">First Knowledge Base space live in Learn.</div>
                 </div>
 
-                <div class="week-plan">
+                <div class="week-section">
                     <h4>Week 5 – Knowledge Base Expansion</h4>
                     <ul>
                         <li>Identify additional categories (Governance, Strategic Insights).</li>
@@ -582,7 +485,7 @@
                     <div class="deliverable">Expanded Knowledge Base framework with at least 2 sections live.</div>
                 </div>
 
-                <div class="week-plan">
+                <div class="week-section">
                     <h4>Week 6 – Connect & Cliq Integration</h4>
                     <ul>
                         <li>Create Connect Groups (e.g., Geopolitical Watch, Compliance Alerts).</li>
@@ -593,7 +496,7 @@
                     <div class="deliverable">Connect Groups + Cliq channels live.</div>
                 </div>
 
-                <div class="week-plan">
+                <div class="week-section">
                     <h4>Week 7 – Testing & Feedback</h4>
                     <ul>
                         <li>Select 2–3 staff for pilot testing.</li>
@@ -604,7 +507,7 @@
                     <div class="deliverable">Pilot feedback report + refinements.</div>
                 </div>
 
-                <div class="week-plan">
+                <div class="week-section">
                     <h4>Week 8 – Consolidation & Next Steps</h4>
                     <ul>
                         <li>Complete formatting of top 10 priority documents.</li>
@@ -615,8 +518,8 @@
                     <div class="deliverable">Phase 1 Summary Pack.</div>
                 </div>
 
-                <div class="outputs-section">
-                    <h3>Outputs After 8 Weeks</h3>
+                <div class="outputs-summary">
+                    <h3>Expected Outputs After 8 Weeks</h3>
                     <ul>
                         <li>WorkDrive taxonomy approved and operational.</li>
                         <li>Document Style Guide implemented.</li>
@@ -630,15 +533,14 @@
 
             <!-- Style Guide Page -->
             <div class="page" id="style-guide">
-                <a href="#" class="back-button" onclick="showPage('home')">&larr; Back to Roadmap</a>
-                <div class="page-header">
-                    <h2>Document Style Guide</h2>
+                <div class="back-nav">
+                    <a href="#" class="back-button" onclick="showPage('home')">← Back to Overview</a>
                 </div>
+                <h1 class="page-title">Document Style Guide</h1>
                 
-                <h3>Purpose</h3>
                 <p>This style guide establishes the standards for formatting, structure, and presentation of all Private Office documents. Its aim is to ensure consistency, professionalism, and clarity across compliance, governance, geopolitical analysis, and training materials.</p>
 
-                <h3>1. Formatting Standards</h3>
+                <h2>Formatting Standards</h2>
                 <table>
                     <thead>
                         <tr>
@@ -674,7 +576,7 @@
                     </tbody>
                 </table>
 
-                <h3>2. Document Structure</h3>
+                <h2>Document Structure</h2>
                 <table>
                     <thead>
                         <tr>
@@ -702,7 +604,7 @@
                     </tbody>
                 </table>
 
-                <h3>3. Branding & Visuals</h3>
+                <h2>Branding & Visual Standards</h2>
                 <table>
                     <thead>
                         <tr>
@@ -730,7 +632,7 @@
                     </tbody>
                 </table>
 
-                <h3>4. Writing Style</h3>
+                <h2>Writing Standards</h2>
                 <ul>
                     <li><strong>Tone:</strong> Professional, formal, and precise.</li>
                     <li><strong>Clarity:</strong> Short, direct sentences where possible.</li>
@@ -738,28 +640,27 @@
                     <li><strong>Avoid:</strong> Jargon, unless defined in a glossary.</li>
                 </ul>
 
-                <h3>5. Version Control</h3>
+                <h2>Version Control</h2>
                 <ul>
                     <li>All documents must include a version number and last updated date on the cover page.</li>
                     <li>Example: Version 1.2 – Updated 10 September 2025.</li>
                     <li>New versions replace older versions in WorkDrive, with archives kept in an "Archived Versions" subfolder.</li>
                 </ul>
 
-                <h3>6. Application</h3>
+                <h2>Application</h2>
                 <p>This style guide applies to all documents curated, proofed, or created by the Knowledge & Learning Manager. It must be followed when reformatting legacy documents and producing new knowledge resources.</p>
             </div>
 
             <!-- Zoho Guide Page -->
             <div class="page" id="zoho-guide">
-                <a href="#" class="back-button" onclick="showPage('home')">&larr; Back to Roadmap</a>
-                <div class="page-header">
-                    <h2>Zoho One Quick Reference Guide</h2>
+                <div class="back-nav">
+                    <a href="#" class="back-button" onclick="showPage('home')">← Back to Overview</a>
                 </div>
+                <h1 class="page-title">Zoho One Reference Guide</h1>
                 
-                <h3>Purpose</h3>
-                <p>This reference guide provides a concise overview of the Zoho One applications most relevant to the Knowledge & Learning Manager role. It serves as a practical primer for daily use, with quick links and workflows for core tasks.</p>
+                <p>This reference guide provides operational procedures for the Zoho One applications most relevant to the Knowledge & Learning Manager role. It serves as a practical primer for daily workflows and core tasks.</p>
 
-                <h3>1. Zoho WorkDrive – Document Repository</h3>
+                <h2>Zoho WorkDrive – Document Repository</h2>
                 <ul>
                     <li><strong>Purpose:</strong> Central storage for all Private Office documents.</li>
                     <li><strong>Key Features:</strong>
@@ -772,7 +673,7 @@
                     <li><strong>Core Workflow:</strong> Create → Upload → Tag → Embed into Learn.</li>
                 </ul>
 
-                <h3>2. Zoho Learn – Knowledge & Training Hub</h3>
+                <h2>Zoho Learn – Knowledge & Training Hub</h2>
                 <ul>
                     <li><strong>Purpose:</strong> Primary platform for structured knowledge and training delivery.</li>
                     <li><strong>Key Features:</strong>
@@ -785,7 +686,7 @@
                     <li><strong>Core Workflow:</strong> Create Knowledge Base → Add articles → Embed WorkDrive documents → Assign access.</li>
                 </ul>
 
-                <h3>3. Zoho Connect – Collaboration & Knowledge Sharing</h3>
+                <h2>Zoho Connect – Collaboration & Knowledge Sharing</h2>
                 <ul>
                     <li><strong>Purpose:</strong> Acts as the internal intranet for discussions and group knowledge.</li>
                     <li><strong>Key Features:</strong>
@@ -798,7 +699,7 @@
                     <li><strong>Core Workflow:</strong> Create group → Post updates → Link documents/lessons → Enable staff collaboration.</li>
                 </ul>
 
-                <h3>4. Zoho Cliq – Real-Time Communication</h3>
+                <h2>Zoho Cliq – Real-Time Communication</h2>
                 <ul>
                     <li><strong>Purpose:</strong> Instant messaging and alerts.</li>
                     <li><strong>Key Features:</strong>
@@ -811,7 +712,7 @@
                     <li><strong>Core Workflow:</strong> Set up channel → Connect to WorkDrive/Learn → Share real-time updates.</li>
                 </ul>
 
-                <h3>5. Zoho People – Training Assignment & Tracking</h3>
+                <h2>Zoho People – Training Assignment & Tracking</h2>
                 <ul>
                     <li><strong>Purpose:</strong> HR-linked platform to assign knowledge modules and track completion.</li>
                     <li><strong>Key Features:</strong>
@@ -824,7 +725,7 @@
                     <li><strong>Core Workflow:</strong> Assign Learn content → Track completion → Export reports.</li>
                 </ul>
 
-                <h3>6. Zoho Analytics – Reporting & Dashboards</h3>
+                <h2>Zoho Analytics – Reporting & Dashboards</h2>
                 <ul>
                     <li><strong>Purpose:</strong> Analyse adoption and engagement with knowledge systems.</li>
                     <li><strong>Key Features:</strong>
@@ -837,25 +738,24 @@
                     <li><strong>Core Workflow:</strong> Connect Learn/WorkDrive data → Build dashboard → Share insights with COO/CEO.</li>
                 </ul>
 
-                <h3>Application</h3>
-                <p>This guide should be used as a quick reference when carrying out daily tasks or exploring new features in Zoho One. For more advanced features, Zoho's official help centre and training resources should be consulted.</p>
+                <h2>Implementation Notes</h2>
+                <p>This guide should be used as a quick reference when carrying out daily tasks or exploring new features in Zoho One. For advanced features, consult Zoho's official documentation and training resources.</p>
             </div>
 
             <!-- Priorities Page -->
             <div class="page" id="priorities">
-                <a href="#" class="back-button" onclick="showPage('home')">&larr; Back to Roadmap</a>
-                <div class="page-header">
-                    <h2>Initial Priority List</h2>
+                <div class="back-nav">
+                    <a href="#" class="back-button" onclick="showPage('home')">← Back to Overview</a>
                 </div>
+                <h1 class="page-title">Priority Focus Areas</h1>
                 
-                <h3>Purpose</h3>
-                <p>This priority list provides clarity on the most important documents, spaces, and modules to be addressed during the first phase of onboarding. It ensures focus on high-value deliverables while gradually building out the wider knowledge ecosystem.</p>
+                <p>This priority list identifies the most important documents, spaces, and modules to be addressed during the first phase of onboarding. It ensures focus on high-value deliverables while establishing the foundation for broader knowledge expansion.</p>
 
-                <h3>1. Documents for Immediate Review & Formatting</h3>
-                <p>The following documents should be prioritised for proofreading, formatting, and migration into WorkDrive and Zoho Learn:</p>
+                <h2>Documents for Immediate Processing</h2>
+                <p>The following documents require prioritised review, formatting, and migration into WorkDrive and Zoho Learn:</p>
                 
-                <div class="priority-docs">
-                    <h4>Priority Documents List</h4>
+                <div class="priority-section">
+                    <h4>Priority Documents</h4>
                     <ul>
                         <li>Israel's Media Influence Strategies in the West: Geopolitical and Humanitarian Implications - approx 1,500 words general article.</li>
                         <li>Israel's Information Operations in the Gaza Conflict: Capabilities, Intent, and Humanitarian Implications - approx 4,000 words Intelligence Briefing.</li>
@@ -871,8 +771,8 @@
                 
                 <div class="deliverable">10 key documents reformatted, standardised, and migrated by the end of Week 8.</div>
 
-                <h3>2. Knowledge Base Spaces (Zoho Learn)</h3>
-                <p>Initial Knowledge Base spaces to be created and populated:</p>
+                <h2>Knowledge Base Implementation</h2>
+                <p>Initial Knowledge Base spaces to be created and populated in Zoho Learn:</p>
                 <ul>
                     <li><strong>Compliance Framework</strong> – Compliance Policy, Code of Conduct, NDA Policy.</li>
                     <li><strong>Governance & Risk</strong> – Governance Charter, Family Governance Framework.</li>
@@ -880,8 +780,8 @@
                 </ul>
                 <div class="deliverable">At least one Knowledge Base space live by the end of Week 4, with others structured for phased rollout.</div>
 
-                <h3>3. Collaboration Platforms</h3>
-                <p>Initial groups and channels to be created:</p>
+                <h2>Collaboration Platform Setup</h2>
+                <p>Initial groups and channels to be established:</p>
                 <ul>
                     <li><strong>Zoho Connect Groups:</strong>
                         <ul>
@@ -898,7 +798,7 @@
                 </ul>
                 <div class="deliverable">Groups and channels live with sample content by Week 6.</div>
 
-                <h3>4. Reporting & Feedback</h3>
+                <h2>Reporting & Analytics</h2>
                 <ul>
                     <li>Track pilot adoption via Zoho People (training assignments).</li>
                     <li>Generate initial adoption metrics using Zoho Analytics.</li>
@@ -906,21 +806,20 @@
                 </ul>
                 <div class="deliverable">Pilot feedback report and initial analytics snapshot by Week 7.</div>
 
-                <h3>Application</h3>
+                <h2>Implementation Approach</h2>
                 <p>This priority list serves as the initial roadmap of concrete deliverables for the first two months. Completion of these priorities will establish the foundation for broader knowledge expansion in Phases 2–4 of the 12-month plan.</p>
             </div>
 
             <!-- Check-ins Page -->
             <div class="page" id="checkins">
-                <a href="#" class="back-button" onclick="showPage('home')">&larr; Back to Roadmap</a>
-                <div class="page-header">
-                    <h2>Check-in Schedule</h2>
+                <div class="back-nav">
+                    <a href="#" class="back-button" onclick="showPage('home')">← Back to Overview</a>
                 </div>
+                <h1 class="page-title">Review Schedule</h1>
                 
-                <h3>Purpose</h3>
-                <p>The check-in schedule ensures that progress is reviewed regularly during the onboarding period and beyond. It provides opportunities for feedback, alignment, and course correction while supporting the Knowledge & Learning Manager in achieving deliverables.</p>
+                <p>The review schedule ensures that progress is evaluated regularly during the onboarding period and beyond. It provides structured opportunities for feedback, alignment, and course correction while supporting the Knowledge & Learning Manager in achieving deliverables.</p>
 
-                <h3>1. Week 2 – Initial Progress Review</h3>
+                <h2>Week 2 – Initial Progress Review</h2>
                 <ul>
                     <li><strong>Focus:</strong> Confirm understanding of role and early progress.</li>
                     <li><strong>Agenda:</strong>
@@ -933,7 +832,7 @@
                     <li><strong>Participants:</strong> COO / GRC Lead.</li>
                 </ul>
 
-                <h3>2. Week 4 – Knowledge Base & Style Guide Review</h3>
+                <h2>Week 4 – Knowledge Base & Style Guide Review</h2>
                 <ul>
                     <li><strong>Focus:</strong> Evaluate early deliverables.</li>
                     <li><strong>Agenda:</strong>
@@ -946,7 +845,7 @@
                     <li><strong>Participants:</strong> COO / GRC Lead.</li>
                 </ul>
 
-                <h3>3. Week 6 – Collaboration Platforms Review</h3>
+                <h2>Week 6 – Collaboration Platforms Review</h2>
                 <ul>
                     <li><strong>Focus:</strong> Assess readiness for wider rollout.</li>
                     <li><strong>Agenda:</strong>
@@ -959,7 +858,7 @@
                     <li><strong>Participants:</strong> COO / GRC Lead.</li>
                 </ul>
 
-                <h3>4. Week 8 – Phase 1 Summary & Next Steps</h3>
+                <h2>Week 8 – Phase 1 Summary & Next Steps</h2>
                 <ul>
                     <li><strong>Focus:</strong> Consolidate onboarding phase and prepare for Phase 2.</li>
                     <li><strong>Agenda:</strong>
@@ -972,7 +871,7 @@
                     <li><strong>Participants:</strong> CEO / COO / GRC Lead.</li>
                 </ul>
 
-                <h3>5. Ongoing Quarterly Reviews</h3>
+                <h2>Ongoing Quarterly Reviews</h2>
                 <ul>
                     <li><strong>Focus:</strong> Track adoption, engagement, and strategic alignment.</li>
                     <li><strong>Agenda:</strong>
@@ -985,35 +884,28 @@
                     <li><strong>Participants:</strong> CEO / COO / GRC Lead.</li>
                 </ul>
 
-                <h3>Application</h3>
-                <p>This check-in schedule provides structure to the onboarding journey, balancing support and accountability. It ensures deliverables are reviewed, feedback is captured, and the Knowledge & Learning Manager remains aligned with the Private Office's evolving priorities.</p>
+                <h2>Review Process</h2>
+                <p>This review schedule provides structure to the onboarding journey, balancing support and accountability. It ensures deliverables are evaluated, feedback is captured, and the Knowledge & Learning Manager remains aligned with the Private Office's evolving priorities.</p>
             </div>
         </div>
 
-        <div class="footer-confidential">
+        <footer class="footer">
             CANVI Group Private Office - Confidential Document
-        </div>
+        </footer>
     </div>
 
     <script>
         function showPage(pageId) {
-            // Hide all pages
             const pages = document.querySelectorAll('.page');
-            pages.forEach(page => {
-                page.classList.remove('active');
-            });
+            pages.forEach(page => page.classList.remove('active'));
             
-            // Show selected page
             const targetPage = document.getElementById(pageId);
             if (targetPage) {
                 targetPage.classList.add('active');
+                window.scrollTo(0, 0);
             }
-            
-            // Scroll to top
-            window.scrollTo(0, 0);
         }
         
-        // Initialize - show home page
         document.addEventListener('DOMContentLoaded', function() {
             showPage('home');
         });
